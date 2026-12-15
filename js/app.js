@@ -854,7 +854,11 @@
     try { history.pushState(null, '', location.pathname + location.search); route(); } catch (e) { location.hash = ''; }
   }
   addEventListener('hashchange', route);
-  $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); goHome(); }));
+  // se mira el href al hacer clic: "Ver la web en vivo" arranca con href="#" y después recibe la web del cliente
+  $$('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (a.getAttribute('href') !== '#') return;
+    e.preventDefault(); closeMenu(); goHome();
+  }));
 
   const c = D.config, contact = [];
   if (c.whatsapp) contact.push(`<li><a href="https://wa.me/${esc(String(c.whatsapp).replace(/\D/g, ''))}" target="_blank" rel="noopener">WhatsApp</a></li>`);

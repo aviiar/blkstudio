@@ -51,7 +51,7 @@
       deskVideo: 'assets/work/laracasa-desk.mp4', desk: 'assets/work/laracasa-desk.jpg',
     },
     {
-      id: 'theannwagners', name: 'The Ann Wagners', cat: 'Moda', kind: 'Tienda online', need: 'tienda', url: 'https://theannwagners.com',
+      id: 'theannwagners', name: 'The Ann Wagners', cat: 'Moda', kind: 'Tienda online', need: 'tienda', url: 'https://theannwagners.com/coleccion/new-in/',
       desc: 'Tienda online de la marca: colecciones, new in y compra con cuotas y envío a todo el país.',
       services: ['E‑commerce', 'Diseño web'],
       video: 'assets/work/theannwagners.mp4', poster: 'assets/work/theannwagners.jpg',
