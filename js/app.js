@@ -927,7 +927,7 @@
   $('#year').textContent = new Date().getFullYear();
 
   /* ================= CONTACTO =================
-     Formulario común: el mensaje llega por mail (formsubmit.co) con el asunto de config.formSubject ("[curso] …"). */
+     Formulario común: el mensaje llega por mail (formsubmit.co) con el asunto de config.formSubject ("[blkstudio] …"). */
   const kForm = $('#cForm'), kDone = $('#kDone'), kErr = $('#kErr'), kSend = $('#kSend');
   const MAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
   const flag = (el, bad) => { el.setAttribute('aria-invalid', String(bad)); return bad; };
@@ -957,7 +957,7 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           Nombre: name, email: mail, 'Marca o proyecto': brand || '—', Mensaje: msg,
-          _subject: `${c.formSubject || '[curso]'} Nuevo contacto: ${name}`, _replyto: mail, _template: 'table', _captcha: 'false',
+          _subject: `${c.formSubject || '[blkstudio]'} Nuevo contacto: ${name}`, _replyto: mail, _template: 'table', _captcha: 'false',
         }),
       });
       const j = await r.json().catch(() => ({}));

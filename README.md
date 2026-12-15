@@ -41,7 +41,7 @@ Abrí http://localhost:8000 (también funciona con `npx serve`).
 Las páginas del menú son `#trabajos`, `#servicios` y `#contacto` (se pueden compartir con ese enlace;
 `#proceso` lleva al contacto).
 
-## Formulario de contacto y carpeta "curso"
+## Formulario de contacto y carpeta "blkstudio"
 
 El formulario de "Si no tenés miedo, apretá acá" pide nombre, mail, marca (opcional) y mensaje, y lo
 manda por mail con [FormSubmit](https://formsubmit.co), sin servidor propio.
@@ -51,16 +51,22 @@ manda por mail con [FormSubmit](https://formsubmit.co), sin servidor propio.
    tocá **Activate Form**. Desde ahí llegan todos los mensajes.
 3. Opcional: FormSubmit te da un código; ponelo en `form` en lugar del mail para que no quede a la vista.
 
-Todos llegan con el asunto `[curso] Nuevo contacto: Nombre` (se cambia en `formSubject`), y al
-responder le contestás directo a la persona. Para que caigan en la carpeta **curso**, en Gmail: buscá
-`subject:[curso]`, tocá el ícono de filtros, **Crear filtro**, marcá **Aplicar la etiqueta** → nueva
-etiqueta `curso` (y si querés, **Omitir Recibidos**). En Outlook: regla "el asunto contiene [curso]"
-→ mover a la carpeta `curso`.
+Llegan con el asunto `[blkstudio] Nuevo contacto: Nombre` (se cambia en `formSubject`), y al
+responder le contestás directo a la persona.
 
-Webs cargadas: Sangre, Lara Casa, The Ann Wagners y BLKMARKET (reales), y Planta Baja (inmobiliaria)
-y Fresno (muebles), que son **proyectos de ejemplo** (`sample: true`).
-BLKMARKET cuelga con su logo porque la web daba error al grabarla: cuando ande, grabala con la
-herramienta de abajo.
+Para que todo lo de la agencia caiga en la carpeta **blkstudio** (los mensajes del formulario y
+cualquier mail con asunto de web, diseño, marketing, redes, branding, etc.):
+
+- **Gmail:** ⚙ → Ver todos los ajustes → Filtros y direcciones bloqueadas → **Importar filtros** →
+  elegí `tools/filtros-gmail-blkstudio.xml` → Abrir archivo → marcá "Aplicar los filtros nuevos a las
+  conversaciones existentes" → **Crear filtros**. Los del formulario nunca van a spam; el resto del
+  spam sigue en spam.
+- **Outlook:** Configuración → Correo → Reglas → Nueva regla. Condición "El asunto incluye" con las
+  palabras de abajo, acción "Mover a" la carpeta `blkstudio`.
+
+Palabras: blkstudio, web, website, sitio web, página web, landing, tienda online, ecommerce,
+e-commerce, app, diseño, design, desarrollo, developer, branding, logo, identidad visual, marketing,
+mkt, redes sociales, community manager, SEO, publicidad, campaña, anuncios, ads.
 
 ## Sumar una web
 

@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+  Filtros de Gmail para la casilla que recibe los mails de blkstudio (bookings@sangre.ar).
+  Gmail → ⚙ → Ver todos los ajustes → Filtros y direcciones bloqueadas → Importar filtros →
+  elegí este archivo → Abrir archivo → marcá "Aplicar los filtros nuevos a las conversaciones
+  existentes" → Crear filtros.
+
+  1) Los mensajes del formulario de la web (asunto "[blkstudio] …", los manda FormSubmit):
+     carpeta (etiqueta) "blkstudio", fuera de Recibidos y nunca a spam.
+  2) Mails con asunto de cosas que hace una agencia (web, diseño, marketing, redes, branding…):
+     carpeta "blkstudio", fuera de Recibidos. El spam sigue yendo a spam.
+  Para sumar o sacar palabras, editá la lista de "subject:(…)" o el filtro desde Gmail.
+-->
+<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
+  <title>Filtros blkstudio</title>
+  <entry>
+    <category term='filter'></category>
+    <title>blkstudio: formulario de la web</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='subject:blkstudio OR from:formsubmit.co'/>
+    <apps:property name='label' value='blkstudio'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='shouldNeverSpam' value='true'/>
+    <apps:property name='sizeOperator' value='s_sl'/>
+    <apps:property name='sizeUnit' value='s_smb'/>
+  </entry>
+  <entry>
+    <category term='filter'></category>
+    <title>blkstudio: web, diseño y marketing</title>
+    <content></content>
+    <apps:property name='hasTheWord' value='subject:(web OR website OR &quot;sitio web&quot; OR &quot;página web&quot; OR landing OR &quot;tienda online&quot; OR ecommerce OR &quot;e-commerce&quot; OR app OR diseño OR diseno OR design OR desarrollo OR developer OR branding OR logo OR &quot;identidad visual&quot; OR marketing OR mkt OR &quot;redes sociales&quot; OR &quot;community manager&quot; OR SEO OR publicidad OR campaña OR anuncios OR ads)'/>
+    <apps:property name='label' value='blkstudio'/>
+    <apps:property name='shouldArchive' value='true'/>
+    <apps:property name='sizeOperator' value='s_sl'/>
+    <apps:property name='sizeUnit' value='s_smb'/>
+  </entry>
+</feed>
