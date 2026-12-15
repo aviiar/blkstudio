@@ -52,7 +52,7 @@
   let W = 0, cw = 0, u = 0, ph = 0, sp = 0, total = 0, count = 0, top0 = 0, py = 24;
   let CAP = 56; // alto del texto debajo de cada pieza (40 en modo compacto: solo el nombre)
   let items = [];
-  let x = 0, v = 0, target = 0, drag = null, suppress = false, wheelT = 0;
+  let x = 0, v = 0, target = 0, drag = null, suppress = false;
   let last = performance.now(), px = 0, pv = 0, acc = 0, dirty = true;
   let railOn = true, railVis = true, page = null, frozen = false, curSlot = -1;
   let auto = !RM.matches, elapsed = 0;
@@ -161,12 +161,15 @@
   const go = (d) => { target -= d * sp; elapsed = 0; };
   const snap = (pos) => W / 2 - Math.round((W / 2 - pos) / sp) * sp;
 
-  /* ---- arrastre ---- */
-  rail.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || frozen) return;
-    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, moved: false, axis: '', samples: [[performance.now(), x]] };
-    v = 0;
-    rail.classList.add('grab');
+  /* ---- arrastre: con el mouse, sobre el perchero; con el dedo, desde cualquier parte de la home ---- */
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || frozen || drag || !homeActive() || !e.target.closest) return;
+    const el = e.target;
+    const onRail = rail.contains(el);
+    if (!onRail && (e.pointerType === 'mouse' || !el.closest('#home, #top') || el.closest('.stories'))) return;
+    drag = { id: e.pointerId, rail: onRail, x0: e.clientX, y0: e.clientY, lx: e.clientX, moved: false, axis: '', t0: snap(target), samples: [[performance.now(), x]] };
+    // sobre el perchero se lo agarra al vuelo; fuera de él (frase, header, botones) recién cuando el dedo va de costado
+    if (onRail) { v = 0; rail.classList.add('grab'); }
   });
   addEventListener('pointermove', (e) => {
     if (drag && e.pointerId === drag.id) {
@@ -175,6 +178,7 @@
         if (Math.hypot(ax, ay) < 7) return;
         drag.moved = true;
         drag.axis = e.pointerType === 'mouse' || Math.abs(ax) >= Math.abs(ay) ? 'x' : 'y';
+        if (drag.axis === 'x') { drag.t0 = snap(target); drag.samples = [[performance.now(), x]]; v = 0; rail.classList.add('grab'); }
       }
       if (drag.axis === 'y') return; // gesto vertical: lo resuelve el swipe de la home
       const dx = e.clientX - drag.lx;
@@ -189,6 +193,7 @@
   });
   const release = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.rail && drag.axis !== 'x') { drag = null; return; } // toque o gesto vertical fuera del perchero: no lo toca
     const s = drag.samples, now = performance.now();
     let vel = 0;
     if (s.length > 1) {
@@ -199,9 +204,12 @@
     // un deslizamiento corto y rápido siempre pasa a la siguiente
     let t = snap(x + vel * 0.16);
     if (t === snap(x) && Math.abs(vel) > 350) t = snap(x) + Math.sign(vel) * sp;
+    // un arrastre de costado siempre cambia de web, aunque sea corto y lento
+    const moved = e.clientX - drag.x0;
+    if (drag.axis === 'x' && t === drag.t0 && Math.abs(moved) > 30) t = drag.t0 + Math.sign(moved) * sp;
     target = t;
     v = vel;
-    if (drag.moved) { suppress = true; setTimeout(() => (suppress = false), 60); }
+    if (drag.moved) { suppress = true; setTimeout(() => (suppress = false), 60); swallow = performance.now() + 350; }
     drag = null;
     elapsed = 0;
     rail.classList.remove('grab');
@@ -210,24 +218,20 @@
   addEventListener('pointercancel', release);
   rail.addEventListener('dragstart', (e) => e.preventDefault());
 
-  rail.addEventListener('wheel', (e) => {
-    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
-    if (!d || frozen) return;
-    e.preventDefault();
-    x -= d; target = x; v = 0; elapsed = 0;
-    clearTimeout(wheelT);
-    wheelT = setTimeout(() => { target = snap(x); }, 140);
-  }, { passive: false });
-
-  /* La home es un solo cuadro: bajar (rueda, trackpad, dedo o teclado) solo cambia la web del perchero */
+  /* La home es un solo cuadro: bajar o ir al costado (rueda, trackpad, dedo o teclado) solo cambia la web del perchero */
   const homeActive = () => !page && !cur && !st && drawer.hidden && menu.hidden;
   let wAcc = 0, wLast = 0, wLock = 0, wStep = 0, wMax = 0, wLow = 0, wBuf = [];
   const avg = (arr) => arr.reduce((t, n) => t + n, 0) / Math.max(1, arr.length);
   addEventListener('wheel', (e) => {
     if (e.ctrlKey || !homeActive()) return; // ctrl+rueda es el zoom del navegador
     const k = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
-    const dy = e.deltaY * k, a = Math.abs(dy);
-    if (e.shiftKey || a <= Math.abs(e.deltaX * k)) return; // horizontal: lo maneja el perchero o las historias
+    let dx = e.deltaX * k, dy = e.deltaY * k;
+    if (e.shiftKey && !dx) { dx = dy; dy = 0; } // shift+rueda = de costado
+    const side = Math.abs(dx) > Math.abs(dy), d = side ? dx : dy, a = Math.abs(d);
+    if (!a) return;
+    // de costado sobre las historias, mientras les quede para correr: se corren las historias
+    const sto = side && e.target.closest && e.target.closest('.stories');
+    if (sto && (dx > 0 ? sto.scrollLeft + sto.clientWidth < sto.scrollWidth - 1 : sto.scrollLeft > 0)) return;
     e.preventDefault();
     const now = performance.now();
     if (now - wLast > 240) { wAcc = 0; wBuf = []; }
@@ -246,7 +250,7 @@
       if (!rising && !steady) { wLock = now + 190; return; }
       wLock = 0; wAcc = 0;
     }
-    wAcc += dy;
+    wAcc += d;
     if (Math.abs(wAcc) >= 28) {
       target = snap(target);
       go(Math.sign(wAcc));
@@ -959,7 +963,7 @@
   function frame(t) {
     const dt = Math.min(0.05, Math.max(0.001, (t - last) / 1000));
     last = t;
-    if (!drag && !frozen) {
+    if ((!drag || (!drag.rail && drag.axis !== 'x')) && !frozen) {
       // resorte hacia la pieza objetivo
       const steps = 4, h = dt / steps;
       for (let s = 0; s < steps; s++) {

@@ -4,9 +4,11 @@ Web de la agencia. La home es una sola pantalla: historias arriba, un perchero d
 las webs del estudio (se arrastra, se balancea y pasa solo cada 3 segundos) y la frase
 "If you can dream it, you can do it with Nacho Saenz." abajo.
 
-La home nunca scrollea. Bajar con la rueda, el trackpad, el dedo o las flechas del teclado solo
-pasa a la web siguiente del perchero (subir, a la anterior). Un gesto de trackpad con su inercia
-cuenta como una sola web. En pantallas bajas (teléfono acostado) el header se achica, la frase y
+La home nunca scrollea. Bajar o ir al costado con la rueda, el trackpad, el dedo o las flechas
+del teclado solo pasa a la web siguiente del perchero (subir o ir a la izquierda, a la anterior).
+Un gesto de trackpad con su inercia cuenta como una sola web. En el teléfono el perchero se
+arrastra con el dedo desde cualquier parte de la home (menos la fila de historias, que se corre
+sola), y cualquier arrastre de costado de más de 30px cambia de web. En pantallas bajas (teléfono acostado) el header se achica, la frase y
 las flechas van en una fila y debajo de cada pieza queda solo el nombre.
 
 Desde el menú se entra a **Trabajos** (cada web en una fila, con teléfono y escritorio),
