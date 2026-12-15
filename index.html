@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>blkstudio</title>
-<meta name="claude:search" content="Sitio de blkstudio, una agencia de diseño y desarrollo web para marcas y artistas. La home es una sola pantalla: historias circulares, un perchero negro del que cuelgan videos de webs reales (Sangre, Lara Casa, The Ann Wagners, BLKMARKET y ejemplos de inmobiliaria y muebles) que se arrastra, se balancea y avanza solo cada tres segundos, y abajo la frase If you can dream it, you can do it with Nacho Saenz. El menú lleva a Trabajos en filas, Servicios, un formulario de contacto (Si no tenés miedo, apretá acá) y Mi brief, que se envía por WhatsApp. Estética negra con rojo sangre y un humo rojo que sigue al mouse en la compu.">
+<meta name="claude:search" content="Sitio de blkstudio, una agencia de diseño y desarrollo web para marcas y artistas. La home es una sola pantalla: historias circulares, un perchero negro del que cuelgan videos de webs reales (Sangre, Lara Casa, The Ann Wagners, BLKMARKET y ejemplos de inmobiliaria y muebles) que se arrastra, se balancea y avanza solo cada tres segundos, y abajo la frase If you can dream it, you can do it with Nacho Saenz. El menú lleva a Trabajos en filas, Servicios y un formulario de contacto (Si no tenés miedo, apretá acá); cada web tiene su ficha en teléfono y escritorio. Estética negra con rojo sangre y un humo rojo que sigue al mouse en la compu.">
 <meta name="description" content="blkstudio — diseño y desarrollo web para marcas y artistas.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
     <a class="dare" href="#contacto">Si no tenés miedo, apretá acá</a>
   </nav>
   <div class="tools">
-    <button class="icon bag" id="bagBtn" aria-label="Abrir tu brief"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" hidden>0</span></button>
+    <button class="icon bag" id="bagBtn" aria-label="Pedir presupuesto"><svg aria-hidden="true"><use href="#i-bag"/></svg></button>
     <button class="icon menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
@@ -109,7 +109,7 @@
     <div class="wrap">
       <h2>¿Tenés una marca o un lanzamiento en camino?</h2>
       <div class="cta-row">
-        <button class="btn dark" id="ctaBrief">Armar mi brief</button>
+        <a class="btn dark" href="#contacto">Escribinos</a>
         <a class="btn line" href="#">Ver el perchero</a>
       </div>
     </div>
@@ -133,14 +133,13 @@
     <a href="#trabajos">Trabajos</a>
     <a href="#servicios">Servicios</a>
     <a class="dare" href="#contacto">Si no tenés miedo, apretá acá</a>
-    <button id="menuBrief">Mi brief</button>
   </nav>
 </div>
 
 <!-- Ficha de la web -->
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pName" hidden>
   <div class="sheet-bar">
-    <button class="icon bag" id="sBag" aria-label="Abrir brief"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" hidden>0</span></button>
+    <button class="icon bag" id="sBag" aria-label="Pedir presupuesto"><svg aria-hidden="true"><use href="#i-bag"/></svg></button>
     <button class="close" id="sClose">Cerrar <svg aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="sheet-in">
@@ -159,10 +158,6 @@
         <button role="tab" aria-selected="false" data-view="desk">Escritorio</button>
       </div>
       <p class="tags" id="pTags"></p>
-      <p class="lbl" id="needLbl">¿Qué necesitás?</p>
-      <div class="chips" id="chips" role="radiogroup" aria-labelledby="needLbl"></div>
-      <button class="add" id="pAdd"><span class="spin" aria-hidden="true"></span><span class="t">Quiero una así</span></button>
-      <button class="view" id="pView" hidden>Ver brief <span aria-hidden="true">→</span></button>
       <a class="live" id="pLive" href="#" target="_blank" rel="noopener" hidden>Ver la web en vivo <span aria-hidden="true">↗</span></a>
       <p class="sample" id="pSample" hidden>Proyecto de ejemplo</p>
     </div>

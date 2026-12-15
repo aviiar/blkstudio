@@ -334,7 +334,6 @@
 
   /* ================= FICHA ================= */
   const sheet = $('#sheet'), pvBox = $('#pv'), pvSw = $('#pvSw'), info = $('#info');
-  const addBtn = $('#pAdd'), viewBtn = $('#pView');
   let cur = null, lastFocus = null;
   let pth = 0, pom = 0, pdrag = null, flying = false;
 
@@ -382,18 +381,10 @@
     $('#pDesc').textContent = w.desc;
     $('#pTags').textContent = (w.services || []).join(' · ');
     $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === cur.view)));
-    $('#chips').innerHTML = D.needs.map((n) => `<button role="radio" aria-checked="${n.k === cur.need}" data-k="${n.k}">${esc(n.n)}</button>`).join('');
     const live = $('#pLive');
     live.hidden = !w.url;
     if (w.url) live.href = w.url;
     $('#pSample').hidden = !w.sample;
-    resetAdd();
-  }
-
-  function resetAdd() {
-    addBtn.classList.remove('busy', 'done');
-    $('.t', addBtn).textContent = 'Quiero una así';
-    viewBtn.hidden = true;
   }
 
   function openWork(id, src) {
@@ -567,60 +558,10 @@
   addEventListener('pointercancel', () => (pdrag = null));
   addEventListener('resize', () => { if (cur && !flying) paintPiece(); });
 
-  $('#chips').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    cur.need = b.dataset.k;
-    $$('#chips button').forEach((c) => c.setAttribute('aria-checked', String(c === b)));
-    resetAdd();
-  });
-  $('#chips').addEventListener('keydown', (e) => {
-    const d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
-    if (!d) return;
-    e.preventDefault();
-    const bs = $$('#chips button');
-    const i = mod(bs.findIndex((b) => b.dataset.k === cur.need) + d, bs.length);
-    bs[i].click();
-    bs[i].focus();
-  });
   $('#sClose').addEventListener('click', closeWork);
-  $('#sBag').addEventListener('click', openCart);
-  viewBtn.addEventListener('click', openCart);
-
-  addBtn.addEventListener('click', () => {
-    if (!cur || addBtn.classList.contains('busy')) return;
-    if (addBtn.classList.contains('done')) { openCart(); return; }
-    addBtn.classList.add('busy');
-    const w = cur.w, need = cur.need;
-    setTimeout(() => {
-      if (!cur || cur.w !== w) return;
-      addBtn.classList.remove('busy');
-      addBtn.classList.add('done');
-      $('.t', addBtn).textContent = 'Sumada a tu brief';
-      viewBtn.hidden = false;
-      flyToBag(w, () => addLine(w.id, need));
-    }, RM.matches ? 0 : 750);
-  });
-
-  function flyToBag(w, then) {
-    const bag = $('#sBag'), scr = $('.scr', pvSw);
-    if (RM.matches || !scr) { then(); return; }
-    const a = scr.getBoundingClientRect(), b = bag.getBoundingClientRect();
-    const fw = Math.min(a.width, 160) * 0.6, fh = cur.view === 'desk' ? fw * 0.625 : (fw * 16) / 9;
-    const x0 = a.left + a.width / 2 - fw / 2, y0 = a.top + a.height * 0.2;
-    const f = document.createElement('div');
-    f.className = 'fly';
-    f.innerHTML = `<span class="scr" style="margin:0;border-radius:8px;aspect-ratio:auto;height:100%">${posterMedia(w)}</span>`;
-    Object.assign(f.style, { left: x0 + 'px', top: y0 + 'px', width: fw + 'px', height: fh + 'px', transformOrigin: '50% 50%' });
-    f.style.setProperty('--u', '1px');
-    document.body.append(f);
-    const dx = b.left + b.width / 2 - (x0 + fw / 2), dy = b.top + b.height / 2 - (y0 + fh / 2);
-    f.animate([
-      { transform: 'translate(0,0) scale(1)', opacity: 0 },
-      { transform: `translate(${dx * 0.5}px,${dy * 0.3 - 30}px) scale(.6) rotate(-8deg)`, opacity: 1, offset: 0.35 },
-      { transform: `translate(${dx}px,${dy}px) scale(.1) rotate(12deg)`, opacity: 0.5 },
-    ], { duration: 820, easing: 'cubic-bezier(.45,.05,.3,1)' }).onfinish = () => { f.remove(); then(); };
-  }
+  // la bolsa (presupuesto) lleva al formulario de contacto
+  const toContact = () => { if (page === 'contacto') $('#kName').focus(); else location.hash = 'contacto'; };
+  $('#sBag').addEventListener('click', toContact);
 
   /* ================= BRIEF ================= */
   let cart = store.get('blk.brief2', []);
@@ -688,9 +629,7 @@
     $('#fErr').hidden = true;
     $('#fCopied').textContent = '';
   }
-  $('#bagBtn').addEventListener('click', openCart);
-  $('#ctaBrief').addEventListener('click', openCart);
-  $('#menuBrief').addEventListener('click', openCart);
+  $('#bagBtn').addEventListener('click', toContact);
   $('#cClose').addEventListener('click', closeCart);
   scrim.addEventListener('click', closeCart);
   $('#cNext').addEventListener('click', () => { showStep(2); updateLinks(); $('#fName').focus(); });
@@ -809,7 +748,7 @@
     const cta = $('#stCta');
     const lastText = !sl.w && st.j === slides.length - 1;
     cta.hidden = !sl.w && !lastText;
-    cta.textContent = sl.w ? 'Ver la web' : 'Armar mi brief';
+    cta.textContent = sl.w ? 'Ver la web' : 'Escribinos';
     const run = $('#stBars i.run');
     if (run) run.addEventListener('animationend', stNext, { once: true });
   }
@@ -846,7 +785,7 @@
     const sl = slidesOf(D.stories[st.i])[st.j];
     closeStory();
     if (sl.w) openWork(sl.w.id, null);
-    else openCart();
+    else location.hash = 'contacto';
   });
 
   /* ================= SECCIONES, MENÚ Y PIE ================= */
@@ -897,7 +836,7 @@
     $$('.pg', pagesEl).forEach((sec) => (sec.hidden = sec.dataset.page !== p));
     $$('.nav a, .menu a').forEach((a) => (a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     pagesEl.scrollTop = 0;
-    // en el contacto no se ofrece elegir trabajos: sin la banda del brief ni el "Armar un brief" del pie
+    // en el contacto no se repite la invitación a escribir: sin la banda ni el "Escribinos" del pie
     $('#ctaBand').hidden = p === 'contacto';
     $('#footBrief').closest('li').hidden = p === 'contacto';
     if (p === 'contacto') { kForm.hidden = false; kDone.hidden = true; }
@@ -921,9 +860,8 @@
   if (c.whatsapp) contact.push(`<li><a href="https://wa.me/${esc(String(c.whatsapp).replace(/\D/g, ''))}" target="_blank" rel="noopener">WhatsApp</a></li>`);
   if (c.instagram) contact.push(`<li><a href="https://instagram.com/${esc(c.instagram)}" target="_blank" rel="noopener">Instagram</a></li>`);
   if (c.email) contact.push(`<li><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>`);
-  contact.push('<li><button id="footBrief">Armar un brief</button></li>');
+  contact.push('<li><a id="footBrief" href="#contacto">Escribinos</a></li>');
   $('#contactLinks').innerHTML = contact.join('');
-  $('#footBrief').addEventListener('click', openCart);
   $('#year').textContent = new Date().getFullYear();
 
   /* ================= CONTACTO =================
@@ -996,7 +934,7 @@
     }
     if (st && e.key === 'ArrowRight') stNext();
     if (st && e.key === 'ArrowLeft') stPrev();
-    if (cur && !st && drawer.hidden && !e.target.closest('#chips, .tabs')) {
+    if (cur && !st && drawer.hidden && !e.target.closest('.tabs')) {
       if (e.key === 'ArrowRight') step(1);
       if (e.key === 'ArrowLeft') step(-1);
     }

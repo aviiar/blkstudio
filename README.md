@@ -13,8 +13,11 @@ las flechas van en una fila y debajo de cada pieza queda solo el nombre.
 
 Desde el menú se entra a **Trabajos** (cada web en una fila, con teléfono y escritorio),
 **Servicios**, **Si no tenés miedo, apretá acá** (un formulario de contacto común, sin elegir
-trabajos) y **Mi brief**. Tocás una pantalla y se abre su ficha, la sumás como referencia al brief y
-el brief se manda por WhatsApp.
+trabajos). Tocás una pantalla y se abre su ficha, con la web en teléfono y escritorio y el link a
+la web en vivo. La bolsa del header ("presupuesto"), "Escribinos" y el final de la historia
+"Proceso" llevan al mismo formulario.
+
+El panel del brief (`#cart`) sigue en el código pero ya no se abre desde ningún lado.
 
 HTML, CSS y JavaScript sin frameworks ni build: se sube tal cual a cualquier hosting estático
 (Vercel, Netlify, GitHub Pages, Cloudflare Pages).
@@ -32,7 +35,7 @@ Abrí http://localhost:8000 (también funciona con `npx serve`).
 
 | Archivo | Para qué |
 | --- | --- |
-| `js/data.js` | Webs del perchero y de Trabajos, historias, servicios ("¿Qué necesitás?"), WhatsApp, email, Instagram y segundos del avance automático. |
+| `js/data.js` | Webs del perchero y de Trabajos, historias, servicios, WhatsApp, email, Instagram y segundos del avance automático. |
 | `css/styles.css` | Colores (`--acc` es el rojo), tipografía y tamaños. |
 | `index.html` | Textos fijos: frase de la home, títulos de las páginas, formulario de contacto, pie. |
 | `assets/work/` | Videos y capturas de cada web. |
@@ -100,4 +103,4 @@ más el `poster` y la vista de escritorio (`deskVideo` o la imagen `desk`).
 ## WhatsApp
 
 En `js/data.js` → `BLK.config.whatsapp` poné el número con código de país, sin `+` ni espacios
-(ej. `5491100000000`). Si queda vacío, WhatsApp se abre para elegir a quién mandar el brief.
+(ej. `5491100000000`). Si lo completás, aparece un link a WhatsApp en el pie de las páginas.

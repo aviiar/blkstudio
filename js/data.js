@@ -10,7 +10,7 @@
 
   BLK.config = {
     // WhatsApp con código de país, sin "+" ni espacios. Ej: '5491100000000'.
-    // Si queda vacío, el brief se abre en WhatsApp para elegir a quién mandarlo.
+    // Si lo completás, aparece un link a WhatsApp en el pie de las páginas.
     whatsapp: '',
     email: '',     // opcional
     // Formulario "Si no tenés miedo, apretá acá": los mensajes llegan a este mail (lo envía formsubmit.co).
@@ -92,8 +92,8 @@
     {
       id: 'como', name: 'Proceso', text: [
         { t: 'Mirá las webs del perchero.', d: 'Cada pantalla es un proyecto. Tocala para verla en teléfono y en escritorio.' },
-        { t: 'Sumá lo que te gusta a tu brief.', d: 'Elegí qué necesitás y usá esa web como referencia.' },
-        { t: 'Mandalo y lo armamos juntos.', d: 'Se abre WhatsApp con tu brief listo. Ajustamos alcance, tiempos y presupuesto en una charla.' },
+        { t: 'Contanos qué querés hacer.', d: 'Escribinos con tu idea: una web, una tienda, una app o tu marca.' },
+        { t: 'Lo armamos juntos.', d: 'Te respondemos por mail y ajustamos alcance, tiempos y presupuesto en una charla.' },
       ],
     },
   ];
