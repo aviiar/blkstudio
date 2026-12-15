@@ -12,8 +12,9 @@ sola), y cualquier arrastre de costado de más de 30px cambia de web. En pantall
 las flechas van en una fila y debajo de cada pieza queda solo el nombre.
 
 Desde el menú se entra a **Trabajos** (cada web en una fila, con teléfono y escritorio),
-**Servicios**, **Proceso** y **Mi brief**. Tocás una pantalla y se abre su ficha, la sumás como
-referencia al brief y el brief se manda por WhatsApp.
+**Servicios**, **Si no tenés miedo, apretá acá** (un formulario de contacto común, sin elegir
+trabajos) y **Mi brief**. Tocás una pantalla y se abre su ficha, la sumás como referencia al brief y
+el brief se manda por WhatsApp.
 
 HTML, CSS y JavaScript sin frameworks ni build: se sube tal cual a cualquier hosting estático
 (Vercel, Netlify, GitHub Pages, Cloudflare Pages).
@@ -33,11 +34,28 @@ Abrí http://localhost:8000 (también funciona con `npx serve`).
 | --- | --- |
 | `js/data.js` | Webs del perchero y de Trabajos, historias, servicios ("¿Qué necesitás?"), WhatsApp, email, Instagram y segundos del avance automático. |
 | `css/styles.css` | Colores (`--acc` es el rojo), tipografía y tamaños. |
-| `index.html` | Textos fijos: frase de la home, títulos de las páginas, proceso, pie. |
+| `index.html` | Textos fijos: frase de la home, títulos de las páginas, formulario de contacto, pie. |
 | `assets/work/` | Videos y capturas de cada web. |
 | `js/smoke.js` | Humo rojo que sigue al mouse (solo en compu). Colores en `PALETTE`; intensidad, tamaño y duración en `CFG`. |
 
-Las páginas del menú son `#trabajos`, `#servicios` y `#proceso` (se pueden compartir con ese enlace).
+Las páginas del menú son `#trabajos`, `#servicios` y `#contacto` (se pueden compartir con ese enlace;
+`#proceso` lleva al contacto).
+
+## Formulario de contacto y carpeta "curso"
+
+El formulario de "Si no tenés miedo, apretá acá" pide nombre, mail, marca (opcional) y mensaje, y lo
+manda por mail con [FormSubmit](https://formsubmit.co), sin servidor propio.
+
+1. En `js/data.js`, `form` es el mail donde llegan los mensajes (hoy: bookings@sangre.ar).
+2. Mandá un mensaje de prueba desde la web publicada. A ese mail llega un correo de FormSubmit:
+   tocá **Activate Form**. Desde ahí llegan todos los mensajes.
+3. Opcional: FormSubmit te da un código; ponelo en `form` en lugar del mail para que no quede a la vista.
+
+Todos llegan con el asunto `[curso] Nuevo contacto: Nombre` (se cambia en `formSubject`), y al
+responder le contestás directo a la persona. Para que caigan en la carpeta **curso**, en Gmail: buscá
+`subject:[curso]`, tocá el ícono de filtros, **Crear filtro**, marcá **Aplicar la etiqueta** → nueva
+etiqueta `curso` (y si querés, **Omitir Recibidos**). En Outlook: regla "el asunto contiene [curso]"
+→ mover a la carpeta `curso`.
 
 Webs cargadas: Sangre, Lara Casa, The Ann Wagners y BLKMARKET (reales), y Planta Baja (inmobiliaria)
 y Fresno (muebles), que son **proyectos de ejemplo** (`sample: true`).

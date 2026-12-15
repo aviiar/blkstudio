@@ -880,10 +880,11 @@
   });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
 
-  /* Páginas del menú: #trabajos, #servicios, #proceso. Sin hash: la home. */
-  const pagesEl = $('#pages'), PAGES = ['trabajos', 'servicios', 'proceso'];
+  /* Páginas del menú: #trabajos, #servicios, #contacto. Sin hash: la home. */
+  const pagesEl = $('#pages'), PAGES = ['trabajos', 'servicios', 'contacto'];
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (h === 'proceso') { h = 'contacto'; try { history.replaceState(null, '', '#contacto'); } catch (e) { /* file:// */ } } // enlaces viejos
     const p = PAGES.includes(h) ? h : null;
     if (p === page) return;
     closeMenu();
@@ -896,6 +897,10 @@
     $$('.pg', pagesEl).forEach((sec) => (sec.hidden = sec.dataset.page !== p));
     $$('.nav a, .menu a').forEach((a) => (a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
     pagesEl.scrollTop = 0;
+    // en el contacto no se ofrece elegir trabajos: sin la banda del brief ni el "Armar un brief" del pie
+    $('#ctaBand').hidden = p === 'contacto';
+    $('#footBrief').closest('li').hidden = p === 'contacto';
+    if (p === 'contacto') { kForm.hidden = false; kDone.hidden = true; }
     if (p) {
       pagesEl.style.animation = 'none'; void pagesEl.offsetWidth; pagesEl.style.animation = '';
       const t = $(`.pg[data-page="${p}"] h2`, pagesEl);
@@ -921,6 +926,53 @@
   $('#footBrief').addEventListener('click', openCart);
   $('#year').textContent = new Date().getFullYear();
 
+  /* ================= CONTACTO =================
+     Formulario común: el mensaje llega por mail (formsubmit.co) con el asunto de config.formSubject ("[curso] …"). */
+  const kForm = $('#cForm'), kDone = $('#kDone'), kErr = $('#kErr'), kSend = $('#kSend');
+  const MAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+  const flag = (el, bad) => { el.setAttribute('aria-invalid', String(bad)); return bad; };
+  const andList = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} y ${a[a.length - 1]}` : a[0]);
+  function kFail(msg) { kErr.textContent = msg; kErr.hidden = false; }
+  kForm.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') flag(e.target, false); kErr.hidden = true; });
+  kForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (kSend.classList.contains('busy')) return;
+    const f = kForm.elements;
+    const name = f.name.value.trim(), mail = f.email.value.trim(), brand = f.brand.value.trim(), msg = f.message.value.trim();
+    const missing = [
+      flag(f.name, !name) && 'tu nombre',
+      flag(f.email, !MAIL.test(mail)) && (mail ? 'un mail válido' : 'tu mail'),
+      flag(f.message, !msg) && 'qué querés hacer',
+    ].filter(Boolean);
+    if (missing.length) { kFail(`Falta ${andList(missing)}.`); $('[aria-invalid=true]', kForm).focus(); return; }
+    const sent = () => { $('#kDoneMail').textContent = mail; kForm.reset(); kForm.hidden = true; kDone.hidden = false; kDone.focus(); };
+    if (f._honey.value) { sent(); return; } // robot: se hace como que salió
+    const to = String(c.form || '').replace(/[^\w@.+-]/g, '');
+    if (!to) { kFail('El formulario todavía no tiene un mail de destino configurado.'); return; }
+    kSend.classList.add('busy');
+    $('.t', kSend).textContent = 'Enviando…';
+    try {
+      const r = await fetch(`https://formsubmit.co/ajax/${to}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          Nombre: name, email: mail, 'Marca o proyecto': brand || '—', Mensaje: msg,
+          _subject: `${c.formSubject || '[curso]'} Nuevo contacto: ${name}`, _replyto: mail, _template: 'table', _captcha: 'false',
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'HTTP ' + r.status);
+      sent();
+    } catch (err) {
+      kFail(/activ/i.test(err.message)
+        ? 'Falta activar el formulario: en el mail de destino llegó un correo de FormSubmit, tocá "Activate Form".'
+        : 'No se pudo enviar. Revisá tu conexión y probá de nuevo.');
+    } finally {
+      kSend.classList.remove('busy');
+      $('.t', kSend).textContent = 'Enviar';
+    }
+  });
+
   /* ================= GENERAL ================= */
   let locks = 0;
   function lock(on) {
@@ -934,6 +986,7 @@
       else if (!drawer.hidden) closeCart();
       else if (cur) closeWork();
       else if (!menu.hidden) closeMenu();
+      else if (e.target.closest && e.target.closest('#cForm')) e.target.blur(); // escribiendo: no perder lo escrito
       else goHome();
     }
     if (homeActive() && !e.altKey && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {

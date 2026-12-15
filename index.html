@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>blkstudio</title>
-<meta name="claude:search" content="Sitio de blkstudio, una agencia de diseño y desarrollo web para marcas y artistas. La home es una sola pantalla: historias circulares, un perchero negro del que cuelgan videos de webs reales (Sangre, Lara Casa, The Ann Wagners, BLKMARKET y ejemplos de inmobiliaria y muebles) que se arrastra, se balancea y avanza solo cada tres segundos, y abajo la frase If you can dream it, you can do it with Nacho Saenz. El menú lleva a Trabajos en filas, Servicios, Proceso y Mi brief, que se envía por WhatsApp. Estética negra con rojo sangre y un humo rojo que sigue al mouse en la compu.">
+<meta name="claude:search" content="Sitio de blkstudio, una agencia de diseño y desarrollo web para marcas y artistas. La home es una sola pantalla: historias circulares, un perchero negro del que cuelgan videos de webs reales (Sangre, Lara Casa, The Ann Wagners, BLKMARKET y ejemplos de inmobiliaria y muebles) que se arrastra, se balancea y avanza solo cada tres segundos, y abajo la frase If you can dream it, you can do it with Nacho Saenz. El menú lleva a Trabajos en filas, Servicios, un formulario de contacto (Si no tenés miedo, apretá acá) y Mi brief, que se envía por WhatsApp. Estética negra con rojo sangre y un humo rojo que sigue al mouse en la compu.">
 <meta name="description" content="blkstudio — diseño y desarrollo web para marcas y artistas.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +34,7 @@
   <nav class="nav" aria-label="Secciones">
     <a href="#trabajos">Trabajos</a>
     <a href="#servicios">Servicios</a>
-    <a href="#proceso">Proceso</a>
+    <a class="dare" href="#contacto">Si no tenés miedo, apretá acá</a>
   </nav>
   <div class="tools">
     <button class="icon bag" id="bagBtn" aria-label="Abrir tu brief"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" hidden>0</span></button>
@@ -81,17 +81,31 @@
     <ul class="needs" id="needs"></ul>
   </section>
 
-  <section class="pg proceso" data-page="proceso" aria-labelledby="tProc" hidden>
-    <div class="pg-head"><h2 id="tProc" tabindex="-1">Del brief al lanzamiento, en cuatro pasos.</h2></div>
-    <ol class="steps">
-      <li><b>Brief</b><span>Elegís webs de referencia y lo que necesitás, y nos lo mandás.</span></li>
-      <li><b>Charla</b><span>Ajustamos alcance, tiempos y presupuesto con vos.</span></li>
-      <li><b>Diseño y desarrollo</b><span>Avances cada semana, con todo a la vista.</span></li>
-      <li><b>Lanzamiento</b><span>Publicamos, medimos y seguimos mejorando.</span></li>
-    </ol>
+  <!-- "Si no tenés miedo, apretá acá": contacto directo con la agencia, sin elegir trabajos -->
+  <section class="pg contacto" data-page="contacto" aria-labelledby="tCont" hidden>
+    <div class="pg-head">
+      <h2 id="tCont" tabindex="-1">Sabíamos que ibas a apretar.</h2>
+      <p class="mute">Contanos qué tenés en mente y te respondemos por mail.</p>
+    </div>
+    <form class="cform" id="cForm" novalidate>
+      <div class="f-row">
+        <p class="fld"><label for="kName">Tu nombre</label><input id="kName" name="name" autocomplete="name" required></p>
+        <p class="fld"><label for="kMail">Tu mail</label><input id="kMail" name="email" type="email" inputmode="email" autocomplete="email" required></p>
+      </div>
+      <p class="fld"><label for="kBrand">Marca, artista o proyecto <span class="mute">(opcional)</span></label><input id="kBrand" name="brand" autocomplete="organization"></p>
+      <p class="fld"><label for="kMsg">¿Qué querés hacer?</label><textarea id="kMsg" name="message" rows="5" required></textarea></p>
+      <p class="hp" aria-hidden="true"><label>No completar <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <p class="err" id="kErr" role="alert" hidden></p>
+      <button class="add" id="kSend" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Enviar</span></button>
+    </form>
+    <div class="sent" id="kDone" tabindex="-1" hidden>
+      <p class="big">Listo. Nos llegó.</p>
+      <p class="mute">Te respondemos a <b id="kDoneMail"></b>.</p>
+      <a class="btn line" href="#">Volver al inicio</a>
+    </div>
   </section>
 
-  <section class="band cta">
+  <section class="band cta" id="ctaBand">
     <div class="wrap">
       <h2>¿Tenés una marca o un lanzamiento en camino?</h2>
       <div class="cta-row">
@@ -118,7 +132,7 @@
   <nav aria-label="Menú">
     <a href="#trabajos">Trabajos</a>
     <a href="#servicios">Servicios</a>
-    <a href="#proceso">Proceso</a>
+    <a class="dare" href="#contacto">Si no tenés miedo, apretá acá</a>
     <button id="menuBrief">Mi brief</button>
   </nav>
 </div>

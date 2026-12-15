@@ -13,6 +13,13 @@
     // Si queda vacío, el brief se abre en WhatsApp para elegir a quién mandarlo.
     whatsapp: '',
     email: '',     // opcional
+    // Formulario "Si no tenés miedo, apretá acá": los mensajes llegan a este mail (lo envía formsubmit.co).
+    // La primera vez llega un mail de FormSubmit para activarlo ("Activate Form"); después te dan un
+    // código que podés poner acá en lugar del mail, para que no quede a la vista en la web.
+    form: 'bookings@sangre.ar',
+    // Asunto de esos mails. Con una regla en el correo (asunto contiene "[curso]" → carpeta "curso")
+    // caen todos juntos en esa carpeta.
+    formSubject: '[curso]',
     instagram: '', // opcional, usuario sin @
     seconds: 3,    // cada cuánto avanza solo el perchero
   };
