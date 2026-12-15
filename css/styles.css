@@ -265,10 +265,17 @@ body.paged .home { visibility: hidden; }
 .btn.dark:hover { background: #222; }
 .btn.light { background: var(--ink); color: #0a0a0a; }
 .btn.line { border: 1px solid currentColor; }
+/* sobre rojo, borde y letra más gruesos para que se lean negros y no rojo oscuro */
+.cta .btn.line { border-width: 2px; font-weight: 700; }
 .cta .btn.line:hover { background: rgba(0, 0, 0, .08); }
 
 .foot { overflow: hidden; padding: 0 var(--gut) calc(28px + env(safe-area-inset-bottom, 0px)); }
-.mark { margin: 0; padding-top: clamp(28px, 5vw, 60px); font-weight: 900; font-stretch: 125%; letter-spacing: -.075em; line-height: .78; font-size: clamp(56px, 17.6vw, 290px); white-space: nowrap; }
+/* el logo ocupa justo el ancho de su caja (a 100px mide 528px de tinta, contando lo que sobresale de la "o") */
+.foot .wrap { container-type: inline-size; }
+.mark {
+  margin: 0 0 0 -.06em; padding-top: clamp(28px, 5vw, 60px); font-weight: 900; font-stretch: 125%; letter-spacing: -.075em;
+  line-height: .78; font-size: min(17.6vw, 230px); font-size: 18.9cqi; white-space: nowrap;
+}
 .foot-row { display: grid; gap: 12px; margin-top: 28px; font-size: 15px; color: var(--mute); }
 .foot-row p { margin: 0; }
 .foot-row ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 22px; }
