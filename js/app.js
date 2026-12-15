@@ -50,7 +50,7 @@
   /* ================= PERCHERO ================= */
   const rail = $('#rail'), track = $('#track'), pipe = $('.pipe', rail);
   let W = 0, cw = 0, u = 0, ph = 0, sp = 0, total = 0, count = 0, top0 = 0, py = 24;
-  const CAP = 56; // alto del texto debajo de cada pieza
+  let CAP = 56; // alto del texto debajo de cada pieza (40 en modo compacto: solo el nombre)
   let items = [];
   let x = 0, v = 0, target = 0, drag = null, suppress = false, wheelT = 0;
   let last = performance.now(), px = 0, pv = 0, acc = 0, dirty = true;
@@ -81,9 +81,15 @@
     if (!W || !H) return;
     const small = W < 640;
     // la pieza más grande que entra a lo ancho y a lo alto de la pantalla
-    const byH = (H - 36 - CAP) / 2.028;
-    const vis = Math.max(2.05, Math.min(7, W / 220)); // cuántas piezas se ven a lo ancho
-    cw = Math.round(Math.max(84, Math.min(236, W / (vis * (small ? 1.12 : 1.18)), byH)));
+    const byH = (cap) => (H - 36 - cap) / 2.028;
+    // cuántas piezas se ven a lo ancho (menos y más grandes en pantallas verticales, como una tablet parada)
+    const vis = Math.max(2.05, Math.min(7, W / (innerHeight > innerWidth ? 280 : 220)));
+    const byW = W / (vis * (small ? 1.12 : 1.18));
+    // poco alto (teléfono acostado, ventana baja): debajo de la pieza va solo el nombre
+    const tight = byH(56) < Math.min(byW, 100);
+    CAP = tight ? 40 : 56;
+    rail.classList.toggle('tight', tight);
+    cw = Math.round(Math.max(56, Math.min(W > 2000 ? 300 : 236, byW, byH(CAP))));
     u = cw / 200;
     ph = Math.round(u * 60 + (cw * 16) / 9);
     sp = Math.round(cw * (small ? 1.12 : 1.18));
@@ -158,15 +164,21 @@
   /* ---- arrastre ---- */
   rail.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || frozen) return;
-    drag = { id: e.pointerId, x0: e.clientX, lx: e.clientX, moved: false, samples: [[performance.now(), x]] };
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, moved: false, axis: '', samples: [[performance.now(), x]] };
     v = 0;
     rail.classList.add('grab');
   });
   addEventListener('pointermove', (e) => {
     if (drag && e.pointerId === drag.id) {
+      if (!drag.axis) {
+        const ax = e.clientX - drag.x0, ay = e.clientY - drag.y0;
+        if (Math.hypot(ax, ay) < 7) return;
+        drag.moved = true;
+        drag.axis = e.pointerType === 'mouse' || Math.abs(ax) >= Math.abs(ay) ? 'x' : 'y';
+      }
+      if (drag.axis === 'y') return; // gesto vertical: lo resuelve el swipe de la home
       const dx = e.clientX - drag.lx;
       drag.lx = e.clientX;
-      if (!drag.moved && Math.abs(e.clientX - drag.x0) > 6) drag.moved = true;
       x += dx;
       const t = performance.now();
       drag.samples.push([t, x]);
@@ -205,6 +217,64 @@
     x -= d; target = x; v = 0; elapsed = 0;
     clearTimeout(wheelT);
     wheelT = setTimeout(() => { target = snap(x); }, 140);
+  }, { passive: false });
+
+  /* La home es un solo cuadro: bajar (rueda, trackpad, dedo o teclado) solo cambia la web del perchero */
+  const homeActive = () => !page && !cur && !st && drawer.hidden && menu.hidden;
+  let wAcc = 0, wLast = 0, wLock = 0, wStep = 0, wMax = 0, wLow = 0, wBuf = [];
+  const avg = (arr) => arr.reduce((t, n) => t + n, 0) / Math.max(1, arr.length);
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || !homeActive()) return; // ctrl+rueda es el zoom del navegador
+    const k = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
+    const dy = e.deltaY * k, a = Math.abs(dy);
+    if (e.shiftKey || a <= Math.abs(e.deltaX * k)) return; // horizontal: lo maneja el perchero o las historias
+    e.preventDefault();
+    const now = performance.now();
+    if (now - wLast > 240) { wAcc = 0; wBuf = []; }
+    wLast = now;
+    wBuf.push(a);
+    if (wBuf.length > 8) wBuf.shift();
+    if (now < wLock) {
+      // un gesto = una web: la inercia del trackpad no cuenta. Sí cuenta un gesto nuevo (los deltas
+      // vuelven a crecer) o una rueda que sigue girando parejo.
+      const steady = now - wStep > 450 && a >= wMax * 0.8;
+      if (a > wMax) wMax = wLow = a;
+      wLow = Math.min(wLow, a);
+      const [p3, p2, p1] = wBuf.slice(-3);
+      const rising = now - wStep > 250 && wLow <= wMax * 0.6 && wBuf.length >= 3 &&
+        p1 >= p2 && p2 >= p3 && avg(wBuf.slice(-3)) > wLow * 1.8 + 6;
+      if (!rising && !steady) { wLock = now + 190; return; }
+      wLock = 0; wAcc = 0;
+    }
+    wAcc += dy;
+    if (Math.abs(wAcc) >= 28) {
+      target = snap(target);
+      go(Math.sign(wAcc));
+      wAcc = 0; wStep = now; wLock = now + 190; wMax = wLow = a;
+    }
+  }, { passive: false });
+
+  let sw = null, swallow = 0;
+  document.addEventListener('pointerdown', (e) => {
+    sw = e.pointerType !== 'mouse' && e.isPrimary && homeActive() && e.target.closest('#home, #top')
+      ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() } : null;
+  }, true);
+  addEventListener('pointercancel', (e) => { if (sw && e.pointerId === sw.id) sw = null; });
+  addEventListener('pointerup', (e) => {
+    if (!sw || e.pointerId !== sw.id) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y, dt = performance.now() - sw.t;
+    sw = null;
+    if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx) * 1.4 || dt > 900 || !homeActive()) return;
+    swallow = performance.now() + 400; // que el gesto no abra la pieza ni una historia
+    target = snap(x);
+    go(dy < 0 ? 1 : -1);
+  });
+  document.addEventListener('click', (e) => {
+    if (performance.now() < swallow && e.target.closest('#home, #top')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  // en iOS viejos el documento igual puede rebotar: se frena el arrastre vertical en la home
+  document.addEventListener('touchmove', (e) => {
+    if (homeActive() && e.cancelable && e.touches.length === 1 && !e.target.closest('.stories')) e.preventDefault(); // dos dedos: zoom libre
   }, { passive: false });
 
   let lastMx = null;
@@ -861,6 +931,11 @@
       else if (cur) closeWork();
       else if (!menu.hidden) closeMenu();
       else goHome();
+    }
+    if (homeActive() && !e.altKey && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+      const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] ||
+        (e.target !== rail && { ArrowRight: 1, ArrowLeft: -1 }[e.key]);
+      if (d) { e.preventDefault(); target = snap(target); go(d); }
     }
     if (st && e.key === 'ArrowRight') stNext();
     if (st && e.key === 'ArrowLeft') stPrev();
