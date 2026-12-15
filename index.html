@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>blkstudio</title>
+<meta name="claude:search" content="Sitio de blkstudio, una agencia de diseño y desarrollo web para marcas y artistas. La home es una sola pantalla: historias circulares, un perchero negro del que cuelgan videos de webs reales (Sangre, Lara Casa, The Ann Wagners, BLKMARKET y ejemplos de inmobiliaria y muebles) que se arrastra, se balancea y avanza solo cada tres segundos, y abajo la frase If you can dream it, you can do it with Nacho Saenz. El menú lleva a Trabajos en filas, Servicios, Proceso y Mi brief, que se envía por WhatsApp. Estética negra con rojo sangre y un humo rojo que sigue al mouse en la compu.">
+<meta name="description" content="blkstudio — diseño y desarrollo web para marcas y artistas.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bk-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".5" stop-color="#8a8a8a"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>
+    <linearGradient id="bk-clip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a9a9a"/><stop offset=".45" stop-color="#f0f0f0"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+    <symbol id="i-hook" viewBox="0 0 24 44"><path d="M12 44 L12 26 C12 21 6 19 6 12 C6 6 10 2 14 2 C19 2 22 6 21 11 C20.4 14 18 15 16 14" fill="none" stroke="url(#bk-steel)" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 16 24"><rect x="1" y="0" width="14" height="6" rx="2" fill="#151515"/><path d="M2 5 H14 L13 22 C13 23 12 24 11 24 H5 C4 24 3 23 3 22 Z" fill="url(#bk-clip)"/><path d="M5 9 H11" stroke="rgba(0,0,0,.35)" stroke-width="1.2"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-l" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-r" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <a class="logo" href="#" aria-label="blkstudio, inicio">blk<span>studio</span></a>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#trabajos">Trabajos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+  </nav>
+  <div class="tools">
+    <button class="icon bag" id="bagBtn" aria-label="Abrir tu brief"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" hidden>0</span></button>
+    <button class="icon menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- Home: una sola pantalla -->
+<main class="home" id="home">
+  <div class="stories" id="stories" aria-label="Historias"></div>
+
+  <div class="rail" id="rail" tabindex="0" role="region" aria-roledescription="perchero" aria-label="Perchero de webs. Usá las flechas para moverlo y Enter para abrir una.">
+    <div class="pipe" aria-hidden="true"></div>
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="home-foot">
+    <div class="ctrl">
+      <p class="now" aria-live="polite"><span id="nowIdx"></span> <b id="nowName"></b></p>
+      <div class="arrows">
+        <button class="icon round" id="auto" aria-label="Pausar el avance automático" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <button class="icon round" id="prev" aria-label="Web anterior"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
+        <button class="icon round" id="next" aria-label="Web siguiente"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
+      </div>
+    </div>
+    <h1 class="punch" lang="en">If you can dream it, you can do it with <span>Nacho Saenz</span>.</h1>
+  </div>
+</main>
+
+<!-- Páginas del menú -->
+<div class="pages" id="pages" hidden>
+  <section class="pg" data-page="trabajos" aria-labelledby="tTrab" hidden>
+    <div class="pg-head">
+      <h2 id="tTrab" tabindex="-1">Trabajos</h2>
+      <p class="mute">Webs que diseñamos y desarrollamos, en teléfono y en escritorio. Tocá una para ver su ficha.</p>
+    </div>
+    <ol class="rows" id="rows"></ol>
+  </section>
+
+  <section class="pg svc" data-page="servicios" aria-labelledby="tSvc" hidden>
+    <div class="pg-head"><h2 id="tSvc" tabindex="-1">Qué hacemos</h2></div>
+    <ul class="needs" id="needs"></ul>
+  </section>
+
+  <section class="pg proceso" data-page="proceso" aria-labelledby="tProc" hidden>
+    <div class="pg-head"><h2 id="tProc" tabindex="-1">Del brief al lanzamiento, en cuatro pasos.</h2></div>
+    <ol class="steps">
+      <li><b>Brief</b><span>Elegís webs de referencia y lo que necesitás, y nos lo mandás.</span></li>
+      <li><b>Charla</b><span>Ajustamos alcance, tiempos y presupuesto con vos.</span></li>
+      <li><b>Diseño y desarrollo</b><span>Avances cada semana, con todo a la vista.</span></li>
+      <li><b>Lanzamiento</b><span>Publicamos, medimos y seguimos mejorando.</span></li>
+    </ol>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap">
+      <h2>¿Tenés una marca o un lanzamiento en camino?</h2>
+      <div class="cta-row">
+        <button class="btn dark" id="ctaBrief">Armar mi brief</button>
+        <a class="btn line" href="#">Ver el perchero</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="mark" aria-hidden="true">blkstudio</p>
+      <div class="foot-row">
+        <p>Diseño y desarrollo web y tecnológico para marcas y artistas.</p>
+        <ul id="contactLinks"></ul>
+        <p class="small">© <span id="year">2026</span> blkstudio</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Menú (teléfono) -->
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menú">
+    <a href="#trabajos">Trabajos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Proceso</a>
+    <button id="menuBrief">Mi brief</button>
+  </nav>
+</div>
+
+<!-- Ficha de la web -->
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="pName" hidden>
+  <div class="sheet-bar">
+    <button class="icon bag" id="sBag" aria-label="Abrir brief"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="badge" hidden>0</span></button>
+    <button class="close" id="sClose">Cerrar <svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet-in">
+    <div class="pv" id="pv">
+      <div class="pv-line" aria-hidden="true"></div>
+      <div class="pv-sw" id="pvSw"></div>
+      <button class="icon round pv-nav l" id="pPrev" aria-label="Web anterior"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
+      <button class="icon round pv-nav r" id="pNext" aria-label="Web siguiente"><svg aria-hidden="true"><use href="#i-r"/></svg></button>
+    </div>
+    <div class="info" id="info">
+      <p class="cat" id="pCat"></p>
+      <h2 id="pName"></h2>
+      <p class="desc" id="pDesc"></p>
+      <div class="tabs" role="tablist" aria-label="Vista">
+        <button role="tab" aria-selected="true" data-view="phone">Teléfono</button>
+        <button role="tab" aria-selected="false" data-view="desk">Escritorio</button>
+      </div>
+      <p class="tags" id="pTags"></p>
+      <p class="lbl" id="needLbl">¿Qué necesitás?</p>
+      <div class="chips" id="chips" role="radiogroup" aria-labelledby="needLbl"></div>
+      <button class="add" id="pAdd"><span class="spin" aria-hidden="true"></span><span class="t">Quiero una así</span></button>
+      <button class="view" id="pView" hidden>Ver brief <span aria-hidden="true">→</span></button>
+      <a class="live" id="pLive" href="#" target="_blank" rel="noopener" hidden>Ver la web en vivo <span aria-hidden="true">↗</span></a>
+      <p class="sample" id="pSample" hidden>Proyecto de ejemplo</p>
+    </div>
+  </div>
+</section>
+
+<!-- Brief (carrito) -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <header class="dr-head">
+    <h2 id="cTitle">Tu brief <span id="cCount"></span></h2>
+    <button class="icon round x" id="cClose" aria-label="Cerrar brief"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+
+  <div class="step" id="step1">
+    <ul class="lines" id="cList"></ul>
+    <div class="empty" id="cEmpty" hidden>
+      <p>Tu brief está vacío.</p>
+      <p class="mute">Tocá una web del perchero, elegí qué necesitás y sumala como referencia.</p>
+      <button class="btn light" id="cBrowse">Ver el perchero</button>
+    </div>
+    <footer class="dr-foot" id="cFoot">
+      <p class="sum" id="cSum"></p>
+      <p class="mute">Con esto armamos una propuesta a tu medida.</p>
+      <button class="add" id="cNext">Enviar brief</button>
+    </footer>
+  </div>
+
+  <form class="step" id="step2" hidden novalidate>
+    <button type="button" class="back" id="cBack"><span aria-hidden="true">←</span> Volver al brief</button>
+    <p class="mute">Completá tus datos y mandanos el brief. Se abre WhatsApp con el mensaje listo para enviar.</p>
+    <label for="fName">Tu nombre</label>
+    <input id="fName" name="name" autocomplete="name" required>
+    <label for="fBrand">Marca, artista o proyecto</label>
+    <input id="fBrand" name="brand" autocomplete="organization">
+    <label for="fContact">Email o teléfono</label>
+    <input id="fContact" name="contact" autocomplete="email">
+    <label for="fMsg">Contanos un poco <span class="mute">(opcional)</span></label>
+    <textarea id="fMsg" name="msg" rows="3"></textarea>
+    <p class="err" id="fErr" hidden>Poné tu nombre para mandar el brief.</p>
+    <a class="add" id="fWa" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <a class="btn line" id="fMail" href="#" hidden>Enviar por email</a>
+    <button type="button" class="btn line" id="fCopy">Copiar brief</button>
+    <p class="mute" id="fCopied" role="status"></p>
+  </form>
+</aside>
+
+<!-- Historias -->
+<div class="story" id="story" role="dialog" aria-modal="true" aria-label="Historias" hidden>
+  <div class="st-card" id="stCard">
+    <div class="st-media" id="stMedia"></div>
+    <div class="st-bars" id="stBars"></div>
+    <div class="st-head">
+      <span class="st-av">blk</span><b id="stName"></b>
+      <button class="st-x" id="stClose" aria-label="Cerrar historias"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="st-body" id="stBody"></div>
+    <button class="st-tap st-prev" id="stPrev" aria-label="Anterior"></button>
+    <button class="st-tap st-next" id="stNext" aria-label="Siguiente"></button>
+    <button class="st-cta" id="stCta"></button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/smoke.js"></script>
+</body>
+</html>

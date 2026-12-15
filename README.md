@@ -1,0 +1,72 @@
+# blkstudio
+
+Web de la agencia. La home es una sola pantalla: historias arriba, un perchero del que cuelgan
+las webs del estudio (se arrastra, se balancea y pasa solo cada 3 segundos) y la frase
+"If you can dream it, you can do it with Nacho Saenz." abajo.
+
+Desde el menú se entra a **Trabajos** (cada web en una fila, con teléfono y escritorio),
+**Servicios**, **Proceso** y **Mi brief**. Tocás una pantalla y se abre su ficha, la sumás como
+referencia al brief y el brief se manda por WhatsApp.
+
+HTML, CSS y JavaScript sin frameworks ni build: se sube tal cual a cualquier hosting estático
+(Vercel, Netlify, GitHub Pages, Cloudflare Pages).
+
+## Verla en tu compu
+
+```bash
+cd blkstudio
+python3 -m http.server 8000
+```
+
+Abrí http://localhost:8000 (también funciona con `npx serve`).
+
+## Qué editar
+
+| Archivo | Para qué |
+| --- | --- |
+| `js/data.js` | Webs del perchero y de Trabajos, historias, servicios ("¿Qué necesitás?"), WhatsApp, email, Instagram y segundos del avance automático. |
+| `css/styles.css` | Colores (`--acc` es el rojo), tipografía y tamaños. |
+| `index.html` | Textos fijos: frase de la home, títulos de las páginas, proceso, pie. |
+| `assets/work/` | Videos y capturas de cada web. |
+| `js/smoke.js` | Humo rojo que sigue al mouse (solo en compu). Colores en `PALETTE`; intensidad, tamaño y duración en `CFG`. |
+
+Las páginas del menú son `#trabajos`, `#servicios` y `#proceso` (se pueden compartir con ese enlace).
+
+Webs cargadas: Sangre, Lara Casa, The Ann Wagners y BLKMARKET (reales), y Planta Baja (inmobiliaria)
+y Fresno (muebles), que son **proyectos de ejemplo** (`sample: true`).
+BLKMARKET cuelga con su logo porque la web daba error al grabarla: cuando ande, grabala con la
+herramienta de abajo.
+
+## Sumar una web
+
+Con la herramienta incluida (necesita Node, Playwright y ffmpeg):
+
+```bash
+npm i -D playwright
+npx playwright install chromium
+node tools/capturar.js https://laweb.com slug
+```
+
+Abre la web, la recorre de verdad y genera en `assets/work/`:
+
+- `slug.mp4`: video vertical del teléfono, arranca arriba, baja y vuelve a subir (loop perfecto)
+- `slug.jpg`: primer cuadro, se ve mientras carga
+- `slug-desk.mp4` y `slug-desk.jpg`: lo mismo en escritorio, para la ficha y para Trabajos
+
+Opciones útiles:
+
+- `--luego https://laweb.com/coleccion`: muestra la portada un segundo y después baja por esa página
+  (para portadas que ocupan una sola pantalla, como una tienda).
+- `--ocultar ".popup, .chat-widget"`: esconde popups o burbujas de chat.
+- `--bajar 3`: cuántas pantallas baja el video.
+
+Después pegá en `BLK.work` (en `js/data.js`) el bloque que imprime la herramienta y completá nombre,
+categoría y descripción. El orden de `BLK.work` es el orden del perchero.
+
+Si preferís usar tu propio material: un video vertical sin audio (`video`) o una imagen 9:16 (`image`),
+más el `poster` y la vista de escritorio (`deskVideo` o la imagen `desk`).
+
+## WhatsApp
+
+En `js/data.js` → `BLK.config.whatsapp` poné el número con código de país, sin `+` ni espacios
+(ej. `5491100000000`). Si queda vacío, WhatsApp se abre para elegir a quién mandar el brief.
