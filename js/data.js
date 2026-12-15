@@ -58,20 +58,6 @@
       deskVideo: 'assets/work/theannwagners-desk.mp4', desk: 'assets/work/theannwagners-desk.jpg',
     },
     {
-      id: 'plantabaja', name: 'Planta Baja', cat: 'Inmobiliaria', kind: 'Sitio de propiedades', need: 'sitio', sample: true,
-      desc: 'Buscador de propiedades por barrio, tipo y precio, destacadas de la semana y pedido de tasación.',
-      services: ['Diseño web', 'Desarrollo', 'Buscador'],
-      video: 'assets/work/plantabaja.mp4', poster: 'assets/work/plantabaja.jpg',
-      deskVideo: 'assets/work/plantabaja-desk.mp4', desk: 'assets/work/plantabaja-desk.jpg', url: '',
-    },
-    {
-      id: 'fresno', name: 'Fresno', cat: 'Muebles', kind: 'Tienda online', need: 'tienda', sample: true,
-      desc: 'Tienda de muebles de autor: catálogo por madera y terminación, y pedidos a medida del taller.',
-      services: ['E‑commerce', 'Diseño web', 'Identidad'],
-      video: 'assets/work/fresno.mp4', poster: 'assets/work/fresno.jpg',
-      deskVideo: 'assets/work/fresno-desk.mp4', desk: 'assets/work/fresno-desk.jpg', url: '',
-    },
-    {
       // La web daba error al grabarla: por ahora cuelga con su logo.
       // Cuando ande: node tools/capturar.js https://blkmarket.ar blkmarket, y cambiá image/desk por video/poster/deskVideo/desk.
       id: 'blkmarket', name: 'BLKMARKET', cat: 'Moda', kind: 'Marketplace', need: 'tienda', url: 'https://blkmarket.ar',
@@ -86,9 +72,7 @@
   BLK.stories = [
     { id: 'musica', name: 'Música', work: ['sangre'] },
     { id: 'moda', name: 'Moda', work: ['laracasa', 'theannwagners', 'blkmarket'] },
-    { id: 'tiendas', name: 'Tiendas', work: ['theannwagners', 'fresno', 'laracasa'] },
-    { id: 'inmuebles', name: 'Inmuebles', work: ['plantabaja'] },
-    { id: 'muebles', name: 'Muebles', work: ['fresno'] },
+    { id: 'tiendas', name: 'Tiendas', work: ['theannwagners', 'laracasa'] },
     {
       id: 'como', name: 'Proceso', text: [
         { t: 'Mirá las webs del perchero.', d: 'Cada pantalla es un proyecto. Tocala para verla en teléfono y en escritorio.' },
